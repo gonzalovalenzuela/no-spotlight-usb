@@ -1,0 +1,43 @@
+#!/bin/zsh -f
+# ES: Crea .metadata_never_index en los volúmenes USB, salvo los excluidos por UUID.
+# EN: Creates .metadata_never_index on USB volumes, except those excluded by UUID.
+
+setopt no_unset pipe_fail
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin
+
+readonly MARKER=.metadata_never_index
+readonly EXCLUDED="$HOME/.config/no-spotlight-usb/excluidos.txt"
+readonly PROTOCOL=USB
+
+# ES: Sin lista de exclusión no se toca ningún disco.
+# EN: Without the exclusion list, no disk is touched.
+if [[ ! -s $EXCLUDED ]]; then
+  print -u2 "Falta la lista de exclusión: $EXCLUDED"
+  exit 1
+fi
+
+# ES: Lee una clave del plist de diskutil; vacío si no existe.
+# EN: Reads a key from the diskutil plist; empty if missing.
+field() { plutil -extract "$1" raw -o - - <<<"$info" 2>/dev/null || true }
+
+failed=0
+# ES: Solo dispositivos /dev/disk*: así no se consultan los volúmenes de red.
+# EN: Only /dev/disk* devices, so network volumes are never queried.
+mount | sed -nE 's#^/dev/(disk[0-9s]+) on (/Volumes/.*) \([^(]*\)$#\1|\2#p' |
+while IFS='|' read -r device volume; do
+  info=$(diskutil info -plist "$device" 2>/dev/null) || continue
+  [[ $(field BusProtocol) == "$PROTOCOL" ]] || continue
+  [[ $(field WritableVolume) == true ]] || continue
+
+  uuid=$(field VolumeUUID)
+  if [[ -n $uuid ]] && grep -qiF -- "$uuid" "$EXCLUDED"; then continue; fi
+
+  [[ -e $volume/$MARKER ]] && continue
+  if touch -- "$volume/$MARKER"; then
+    print -r -- "Marcado: $volume"
+  else
+    print -u2 -r -- "No se pudo marcar: $volume"
+    failed=1
+  fi
+done
+exit $failed

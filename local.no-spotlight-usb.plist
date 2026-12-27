@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.no-spotlight-usb</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/zsh</string>
+		<string>-fc</string>
+		<string>exec "$HOME/Applications/No Spotlight USB.app/Contents/MacOS/launcher" &gt;"$HOME/Library/Logs/no-spotlight-usb.log" 2&gt;&amp;1</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartOnMount</key>
+	<true/>
+</dict>
+</plist>
