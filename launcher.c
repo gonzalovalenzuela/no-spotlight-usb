@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Gonzalo Valenzuela
+
 // ES: Ejecuta el script del bundle como proceso hijo, para que macOS atribuya
 //     el permiso de volúmenes extraíbles a esta app y no a /bin/zsh.
 // EN: Runs the bundled script as a child process, so macOS attributes the

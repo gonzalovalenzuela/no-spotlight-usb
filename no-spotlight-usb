@@ -1,4 +1,8 @@
 #!/bin/zsh -f
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 Gonzalo Valenzuela
+#
+
 # ES: Crea .metadata_never_index en los volúmenes USB, salvo los excluidos por UUID.
 # EN: Creates .metadata_never_index on USB volumes, except those excluded by UUID.
 

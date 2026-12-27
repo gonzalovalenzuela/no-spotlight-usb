@@ -57,3 +57,7 @@ rm -r ~/Library/LaunchAgents/local.no-spotlight-usb.plist ~/Applications/No\ Spo
 ```
 
 Los archivos `.metadata_never_index` ya creados quedan en cada unidad.
+
+## Licencia
+
+[GPL-3.0](LICENSE). Si distribuyes una versión modificada, debes entregar también su código con la misma licencia.
