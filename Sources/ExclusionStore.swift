@@ -39,6 +39,25 @@ enum ExclusionStore {
         try encoder.encode(disks).write(to: fileURL, options: .atomic)
     }
 
+    // ES: Los cambios parten siempre del archivo, porque la ventana y el agente
+    //     pueden modificar la lista. Devuelven la lista resultante.
+    // EN: Changes always start from the file, because both the window and the
+    //     agent can modify the list. They return the resulting list.
+    static func add(_ disk: ExcludedDisk) throws -> [ExcludedDisk] {
+        try update { if !$0.contains(where: { $0.uuid == disk.uuid }) { $0.append(disk) } }
+    }
+
+    static func remove(_ ids: Set<ExcludedDisk.ID>) throws -> [ExcludedDisk] {
+        try update { $0.removeAll { ids.contains($0.id) } }
+    }
+
+    private static func update(_ change: (inout [ExcludedDisk]) -> Void) throws -> [ExcludedDisk] {
+        var disks = try load()
+        change(&disks)
+        try save(disks)
+        return disks
+    }
+
     // ES: Importa la lista de la 1.0 una sola vez, si aún no hay lista nueva.
     // EN: Imports the 1.0 list only once, if there is no new list yet.
     static func importLegacyIfNeeded() throws {

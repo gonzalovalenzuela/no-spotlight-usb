@@ -1,0 +1,1 @@
+"NSRemovableVolumesUsageDescription" = "Creates a hidden file on each USB drive so Spotlight does not index it and, if you enable it, deletes macOS files when ejecting.";

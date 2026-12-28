@@ -1,0 +1,1 @@
+"NSRemovableVolumesUsageDescription" = "Crea un archivo oculto en cada USB para que Spotlight no lo indexe y, si lo activas, borra los archivos de macOS al expulsar.";
