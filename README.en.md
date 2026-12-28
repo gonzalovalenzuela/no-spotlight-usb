@@ -9,8 +9,6 @@
 ![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon-and%20Intel-6b46e5)
 [![GPL-3.0 license](https://img.shields.io/badge/license-GPL--3.0-6b46e5)](LICENSE)
 
-**Your Mac won't eject a USB stick, microSD card or external drive because it is "in use"?** Spotlight is often the cause: the `mds_stores` process indexes the drive and keeps it busy.
-
 No Spotlight USB automatically keeps your Mac from indexing your USB drive or SD card. You connect the drive, the app marks it so Spotlight does not index it, and later you eject it without forcing anything.
 
 ### [Download the latest version](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)

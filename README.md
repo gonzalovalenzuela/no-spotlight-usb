@@ -9,8 +9,6 @@
 ![Apple Silicon e Intel](https://img.shields.io/badge/Apple%20Silicon-e%20Intel-6b46e5)
 [![Licencia GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-6b46e5)](LICENSE)
 
-**¿Tu Mac no deja expulsar un pendrive, una microSD o un disco USB porque «está en uso»?** Muchas veces el culpable es Spotlight: el proceso `mds_stores` indexa la unidad y la mantiene ocupada.
-
 No Spotlight USB evita que tu Mac indexe tu memoria USB o SD, de forma automática. Conectas el USB, la app lo marca para que Spotlight no lo indexe y después lo expulsas sin forzar nada.
 
 ### [Descargar la última versión](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)
