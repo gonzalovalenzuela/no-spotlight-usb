@@ -98,8 +98,7 @@ Su identificador (UUID) cambió: vuelve a arrastrarlo a la lista.
 
 Sal de la app, reemplázala, quita el bloqueo y ábrela de nuevo. La lista y las opciones se conservan. macOS puede pedir otra vez el permiso para los volúmenes extraíbles.
 
-- **Desde la 1.1.0:** apaga el interruptor antes de reemplazar la app y enciéndelo después.
-- **Desde la 1.0:** la app importa la lista de excluidos la primera vez que se abre. Al encender el interruptor reemplaza el agente anterior; después puedes borrar la app antigua de `~/Applications`.
+Desde la 1.0, la app importa la lista de excluidos la primera vez que se abre. Al encender el interruptor reemplaza el agente anterior; después puedes borrar la app antigua de `~/Applications`.
 
 ## Desinstalar
 

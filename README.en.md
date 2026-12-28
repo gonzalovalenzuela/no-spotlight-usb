@@ -98,8 +98,7 @@ Its identifier (UUID) changed: drag it to the list again.
 
 Quit the app, replace it, remove the block and open it again. The list and the options are kept. macOS may ask again for access to removable volumes.
 
-- **From 1.1.0:** turn off the switch before replacing the app and turn it on afterwards.
-- **From 1.0:** the app imports the excluded list the first time it opens. Turning on the switch replaces the previous agent; you can then delete the old app from `~/Applications`.
+From 1.0, the app imports the excluded list the first time it opens. Turning on the switch replaces the previous agent; you can then delete the old app from `~/Applications`.
 
 ## Uninstalling
 
