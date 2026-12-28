@@ -3,12 +3,13 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>local.no-spotlight-usb</string>
+	<string>local.no-spotlight-usb.agent</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/NoSpotlightUSB</string>
 	<key>ProgramArguments</key>
 	<array>
-		<string>/bin/zsh</string>
-		<string>-fc</string>
-		<string>exec "$HOME/Applications/No Spotlight USB.app/Contents/MacOS/launcher" &gt;"$HOME/Library/Logs/no-spotlight-usb.log" 2&gt;&amp;1</string>
+		<string>NoSpotlightUSB</string>
+		<string>--agent</string>
 	</array>
 	<key>RunAtLoad</key>
 	<true/>

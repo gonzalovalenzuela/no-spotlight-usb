@@ -1,59 +1,54 @@
-# no-spotlight-usb
+# No Spotlight USB
 
-LaunchAgent para macOS que evita que Spotlight indexe las unidades USB y las deje ocupadas al expulsarlas.
+App para macOS que evita que Spotlight indexe las unidades USB y las deje ocupadas al expulsarlas.
 
-Al iniciar sesión y cada vez que se monta un volumen, crea un archivo oculto y vacío, `.metadata_never_index`, en la raíz de cada volumen USB con escritura. Los discos de la lista de exclusión no se tocan. Sin esa lista, no hace nada.
+Al iniciar sesión y cada vez que se monta un volumen, crea un archivo oculto y vacío, `.metadata_never_index`, en la raíz de cada volumen USB con escritura. Los discos excluidos no se tocan. Con la lista de excluidos vacía, no hace nada.
 
-## Requisitos
+Requiere macOS 13 o superior.
 
-- macOS
-- Herramientas de línea de comandos de Xcode (`xcode-select --install`)
+## Uso
 
-## Lista de exclusión
+1. Copia `No Spotlight USB.app` a la carpeta Aplicaciones y ábrela.
+2. Arrastra a la lista los discos que Spotlight **sí** debe indexar. **Hazlo antes de activar:** cualquier otro disco USB se marcará.
+3. Activa el interruptor. Si macOS pide autorizar el ítem de inicio o el acceso a los volúmenes extraíbles, acéptalo.
 
-Copia el ejemplo:
+Al agregar un disco que ya estaba marcado, la app pregunta si borra el archivo. Al quitar un disco de la lista, se marca en el próximo montaje o inicio de sesión.
 
-```bash
-mkdir -p ~/.config/no-spotlight-usb && cp excluidos.ejemplo.txt ~/.config/no-spotlight-usb/excluidos.txt
-```
+La lista se guarda en `~/Library/Application Support/No Spotlight USB/excluidos.json` y se conserva al actualizar la app. El resultado de la última ejecución queda en `~/Library/Logs/no-spotlight-usb.log`.
 
-Edita `~/.config/no-spotlight-usb/excluidos.txt` y pon una línea por disco, con su UUID y un nombre. **Hazlo antes de instalar:** cualquier disco USB que no esté en la lista se marcará.
+## Compilar
 
-Para obtener el UUID de un disco:
-
-```bash
-diskutil info /Volumes/NOMBRE | grep "Volume UUID"
-```
-
-## Instalación
-
-Desde la carpeta del repositorio:
+Requiere las herramientas de línea de comandos de Xcode (`xcode-select --install`).
 
 ```bash
-APP="$HOME/Applications/No Spotlight USB.app"
-mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" ~/Library/LaunchAgents
-xcrun clang -Wall -Wextra -Werror -O2 launcher.c -o "$APP/Contents/MacOS/launcher"
-cp Info.plist "$APP/Contents/"
-cp no-spotlight-usb "$APP/Contents/Resources/"
-codesign --force --sign - "$APP"
-cp local.no-spotlight-usb.plist ~/Library/LaunchAgents/
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.no-spotlight-usb.plist
+./compilar.sh
 ```
 
-Si macOS pide acceso a los volúmenes extraíbles, acéptalo. El resultado de la última ejecución queda en `~/Library/Logs/no-spotlight-usb.log`.
+La app queda en `build/`.
+
+## Actualizar
+
+Desactiva el interruptor, reemplaza la app y vuelve a activarlo. macOS puede pedir de nuevo el permiso.
+
+Desde la versión 1.0, quita antes el agente anterior. La app importa la lista de excluidos la primera vez que se abre:
+
+```bash
+launchctl bootout gui/$(id -u)/local.no-spotlight-usb
+rm ~/Library/LaunchAgents/local.no-spotlight-usb.plist
+rm -r ~/Applications/No\ Spotlight\ USB.app
+```
 
 ## Notas
 
 - La primera vez que conectas una unidad, Spotlight puede empezar a indexarla antes de que exista el archivo. Surte efecto desde la siguiente conexión.
-- Para volver a indexar una unidad, agrégala a la lista, borra su `.metadata_never_index` y reconéctala.
-- Si formateas un disco excluido, su UUID cambia y hay que actualizar la lista.
-- El script va dentro de una app porque macOS no muestra el aviso de permiso para sus propios binarios, como `/bin/zsh`.
+- Si formateas un disco excluido, su UUID cambia y hay que volver a arrastrarlo.
 
-## Desinstalación
+## Desinstalar
+
+Desactiva el interruptor, borra la app y su lista:
 
 ```bash
-launchctl bootout gui/$(id -u)/local.no-spotlight-usb
-rm -r ~/Library/LaunchAgents/local.no-spotlight-usb.plist ~/Applications/No\ Spotlight\ USB.app ~/.config/no-spotlight-usb
+rm -r ~/Library/Application\ Support/No\ Spotlight\ USB
 ```
 
 Los archivos `.metadata_never_index` ya creados quedan en cada unidad.
