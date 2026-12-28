@@ -11,20 +11,20 @@
 
 **Your Mac won't eject a USB stick, microSD card or external drive because it is "in use"?** Spotlight is often the cause: the `mds_stores` process indexes the drive and keeps it busy.
 
-No Spotlight USB prevents it automatically. You connect the drive, the app marks it so Spotlight does not index it, and later you eject it without forcing anything.
+No Spotlight USB automatically keeps your Mac from indexing your USB drive or SD card. You connect the drive, the app marks it so Spotlight does not index it, and later you eject it without forcing anything.
 
-### [⬇️ Download the latest version](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)
+### [Download the latest version](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)
 
 ## What it does
 
 | | |
 |---|---|
-| 🚫 **Disables Spotlight on USB drives** | Marks every USB drive or SD card when you connect it. |
-| 💾 **Respects your disks** | Drag to the list the ones Spotlight should index. |
-| ⏏️ **Ejects and explains** | If the disk is busy, it says which program is using it, when macOS reports it, and lets you force it. |
-| 🧹 **Cleans up macOS files** | Deletes `.DS_Store` and `._*` when ejecting, ideal for 3D printers, cameras and Raspberry Pi. |
-| 🗑️ **Deletes the old index** | Removes the index Spotlight left on the drive. |
-| 🔔 **Notifies you** | When it marks a disk and when you can remove it. |
+| **Disables Spotlight on USB drives** | Marks every USB drive or SD card when you connect it. |
+| **Respects your disks** | Drag to the list the ones Spotlight should index. |
+| **Ejects and explains** | If the disk is busy, it says which program is using it, when macOS reports it, and lets you force it. |
+| **Cleans up macOS files** | Deletes `.DS_Store` and `._*` when ejecting, ideal for 3D printers, cameras and Raspberry Pi. |
+| **Deletes the old index** | Removes the index Spotlight left on the drive. |
+| **Notifies you** | When it marks a disk and when you can remove it. |
 
 Available in English and Spanish. It collects no data and only connects to the internet if you turn on the check for new versions.
 

@@ -11,20 +11,20 @@
 
 **¿Tu Mac no deja expulsar un pendrive, una microSD o un disco USB porque «está en uso»?** Muchas veces el culpable es Spotlight: el proceso `mds_stores` indexa la unidad y la mantiene ocupada.
 
-No Spotlight USB lo evita de forma automática. Conectas el USB, la app lo marca para que Spotlight no lo indexe y después lo expulsas sin forzar nada.
+No Spotlight USB evita que tu Mac indexe tu memoria USB o SD, de forma automática. Conectas el USB, la app lo marca para que Spotlight no lo indexe y después lo expulsas sin forzar nada.
 
-### [⬇️ Descargar la última versión](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)
+### [Descargar la última versión](https://github.com/gonzalovalenzuela/no-spotlight-usb/releases/latest)
 
 ## Qué hace
 
 | | |
 |---|---|
-| 🚫 **Desactiva Spotlight en los USB** | Marca cada unidad USB o tarjeta SD al conectarla. |
-| 💾 **Respeta tus discos** | Arrastra a la lista los que Spotlight sí debe indexar. |
-| ⏏️ **Expulsa y explica** | Si el disco está ocupado, dice qué programa lo usa, cuando macOS lo informa, y permite forzar. |
-| 🧹 **Limpia archivos de macOS** | Borra `.DS_Store` y `._*` al expulsar, ideal para impresoras 3D, cámaras y Raspberry Pi. |
-| 🗑️ **Borra el índice anterior** | Elimina el índice que Spotlight dejó en la unidad. |
-| 🔔 **Avisa** | Cuando marca un disco y cuando ya puedes retirarlo. |
+| **Desactiva Spotlight en los USB** | Marca cada unidad USB o tarjeta SD al conectarla. |
+| **Respeta tus discos** | Arrastra a la lista los que Spotlight sí debe indexar. |
+| **Expulsa y explica** | Si el disco está ocupado, dice qué programa lo usa, cuando macOS lo informa, y permite forzar. |
+| **Limpia archivos de macOS** | Borra `.DS_Store` y `._*` al expulsar, ideal para impresoras 3D, cámaras y Raspberry Pi. |
+| **Borra el índice anterior** | Elimina el índice que Spotlight dejó en la unidad. |
+| **Avisa** | Cuando marca un disco y cuando ya puedes retirarlo. |
 
 Está en español e inglés, no recopila datos y solo se conecta a internet si activas la búsqueda de versiones nuevas.
 
